@@ -810,6 +810,82 @@ section {
 }
 
 
+/* GUEST WRITERS & STORY SUBMISSIONS */
+
+.guest-writers {
+    max-width: 900px;
+    margin: 0 auto 42px;
+    padding: 34px 38px;
+    background: #f1ece2;
+    border-top: 4px solid var(--accent);
+    border-bottom: 4px solid var(--green);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.guest-writers h3 {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: normal;
+}
+
+.guest-writers > p {
+    max-width: 720px;
+    margin: 0 auto 15px;
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+.guest-writers .guest-writer-note {
+    margin-top: 18px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.guest-writer-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.guest-writer-actions .button {
+    min-width: 190px;
+}
+
+.guest-writer-actions .whatsapp-button {
+    background: #25D366;
+    color: #ffffff;
+    border: 1px solid #25D366;
+}
+
+.guest-writer-actions .whatsapp-button:hover {
+    background: #128C7E;
+    border-color: #128C7E;
+}
+
+@media (max-width: 600px) {
+    .guest-writers {
+        padding: 28px 20px;
+    }
+
+    .guest-writers h3 {
+        font-size: 25px;
+    }
+
+    .guest-writer-actions {
+        flex-direction: column;
+    }
+
+    .guest-writer-actions .button {
+        width: 100%;
+    }
+}
+
 /* SHORT STORY CARDS */
 .stories-grid {
     display: grid;
@@ -1602,6 +1678,43 @@ footer p {
             everyday experiences to life. Original stories by Lloyd Kampira.
         </p>
 
+        <div class="guest-writers">
+            <span class="story-label">A LOY KAY ARTS CONTRIBUTION</span>
+            <h3>Guest Writers</h3>
+            <p>
+                Every story has a voice, and every writer deserves credit.
+                Do you have a personal experience, a fictional story or an
+                interesting piece of writing you would like to share?
+                We would love to hear from you.
+            </p>
+            <p>
+                Selected stories may be published on Loy Kay Arts after review
+                and with the author's permission. Contributors will be credited
+                using their chosen name or pen name. You may also choose to
+                remain anonymous. A short author biography is welcome, but optional.
+            </p>
+
+            <div class="guest-writer-actions">
+                <a
+                    class="button whatsapp-button"
+                    href="https://wa.me/265885421121?text=Hello%20Loy%20Kay%20Arts%2C%20I%20would%20like%20to%20submit%20a%20story%20for%20consideration.%20Please%20let%20me%20know%20how%20to%20send%20it."
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    SUBMIT VIA WHATSAPP
+                </a>
+                <a
+                    class="button"
+                    href="mailto:lloydkampira@gmail.com?subject=Story%20Submission%20-%20Loy%20Kay%20Arts&amp;body=Hello%20Loy%20Kay%20Arts%2C%0A%0AI%20would%20like%20to%20submit%20a%20story%20for%20consideration.%0A%0AStory%20title%3A%0AAuthor%20name%20or%20pen%20name%3A%0AShort%20author%20biography%20(optional)%3A%0A%0AI%20confirm%20that%20this%20is%20my%20original%20work%20and%20that%20I%20am%20submitting%20it%20for%20consideration%20for%20publication%20on%20Loy%20Kay%20Arts.">
+                    SUBMIT VIA EMAIL
+                </a>
+            </div>
+
+            <p class="guest-writer-note">
+                Your work remains yours. Submission does not guarantee publication.
+                We will discuss any significant edits with you before publication.
+            </p>
+        </div>
+
         <div class="stories-grid">
 
             <article class="story-card">
@@ -1634,19 +1747,19 @@ footer p {
                 <a class="button" href="a-debt-called-monday.html">READ STORY</a>
             </article>
 
+
+
+            <article class="story-card">
+                <span class="story-label">STORY 04 · REAL-LIFE DRAMA</span>
+                <h3>The Price of 500 Kwacha</h3>
+                <p>
+                    Some friendships go back many years, long before money, business and personal struggles become part of life. But what happens when a simple matter begins to test that friendship?
+                </p>
+                <a class="button" href="the-price-of-500-kwacha.html">READ STORY</a>
+            </article>
         </div>
 
-        <p class="stories-credit" style="text-align:center; margin-top:28px; color:var(--muted);">
-        </p>
-        
-        <article class="story-card">
-            <span class="story-label">STORY 04 · REAL-LIFE DRAMA</span>
-            <h3>The Price of 500 Kwacha</h3>
-            <p>
-                Some friendships go back many years, long before money, business and personal struggles become part of life. But what happens when a simple matter begins to test that friendship?
-            </p>
-            <a class="button" href="the-price-of-500-kwacha.html">READ STORY</a>
-        </article>
+
 
 
     </div>
