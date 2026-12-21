@@ -1229,44 +1229,109 @@ footer p {
         transform: none;
     }
 }
-    /* WEBSITE SEARCH */
+/* WEBSITE SEARCH */
 .website-search {
     display: flex;
-    justify-content: center;
     align-items: center;
-    width: min(420px, 90%);
-    margin: 30px auto;
-    border: 1px solid var(--line);
-    background: var(--white);
+    width: min(520px, 92%);
+    margin: 30px auto 12px;
+    overflow: hidden;
+    background: #fffefa;
+    border: 2px solid #171714;
+    border-radius: 5px;
 }
 
 .website-search input {
     flex: 1;
     min-width: 0;
-    padding: 13px 16px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--ink);
+    padding: 14px 16px;
+    border: 0;
+    outline: 0;
+    background: #fffefa;
+    color: #171714;
     font-size: 14px;
 }
 
 .website-search input::placeholder {
-    color: var(--muted);
+    color: #68645d;
 }
 
 .website-search button {
-    width: 48px;
-    height: 46px;
-    border: none;
-    background: var(--accent);
-    color: white;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    min-width: 54px;
+    height: 48px;
+    border: 0;
+    background: #171714;
+    color: #fffefa;
     cursor: pointer;
-    font-size: 17px;
 }
 
 .website-search button:hover {
-    background: var(--accent-dark);
+    background: #52664d;
+}
+
+.website-search button svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.website-search input:focus-visible,
+.website-search button:focus-visible {
+    outline: 3px solid #a45f3d;
+    outline-offset: -3px;
+}
+
+.search-results {
+    width: min(520px, 92%);
+    margin: 0 auto 32px;
+    color: #171714;
+    font-size: 14px;
+}
+
+.search-results-heading {
+    margin: 15px 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+}
+
+.search-result-link {
+    display: block;
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    background: #fffefa;
+    border: 1px solid #d8d0c3;
+    color: #171714;
+    text-decoration: none;
+}
+
+.search-result-link:hover {
+    border-color: #a45f3d;
+    background: #f1ece2;
+}
+
+.search-result-link strong,
+.search-result-link span {
+    display: block;
+}
+
+.search-result-link span {
+    margin-top: 4px;
+    color: #68645d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.search-message {
+    padding: 12px 14px;
+    background: #fffefa;
+    border: 1px solid #d8d0c3;
 }
 </style>
 </head>
@@ -1955,39 +2020,205 @@ footer p {
         © 2026 Loy Kay Arts.
     </p>
 </footer>
-    <!-- WEBSITE SEARCH -->
+<!-- WEBSITE SEARCH -->
 <div class="website-search">
-    <input 
-        type="text" 
-        id="siteSearch" 
-        placeholder="Type here to search..."
+    <input
+        type="search"
+        id="siteSearch"
+        placeholder="Search words, names, stories or artwork..."
         aria-label="Search Loy Kay Arts"
+        autocomplete="off"
     >
-    <button onclick="searchWebsite()" aria-label="Search">
-        <i class="fas fa-search"></i>
+    <button type="button" id="siteSearchButton" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="10.8" cy="10.8" r="7"></circle>
+            <path d="M16 16l5 5"></path>
+        </svg>
     </button>
 </div>
 
+<div id="searchResults" class="search-results" aria-live="polite"></div>
+
 <script>
-function searchWebsite() {
-    const query = document.getElementById("siteSearch").value.trim().toLowerCase();
+(function () {
+    const searchInput = document.getElementById("siteSearch");
+    const searchButton = document.getElementById("siteSearchButton");
+    const resultsBox = document.getElementById("searchResults");
 
-    if (!query) return;
+    function normalise(value) {
+        return (value || "")
+            .toLocaleLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
 
-    const sections = document.querySelectorAll("section, footer");
-    let found = false;
+    function pageText(root) {
+        const visibleText = root.body ? root.body.innerText : root.innerText;
+        const imageText = Array.from(root.querySelectorAll("img"))
+            .map(image => image.alt || "")
+            .join(" ");
+        return normalise(visibleText + " " + imageText);
+    }
 
-    sections.forEach(section => {
-        if (!found && section.innerText.toLowerCase().includes(query)) {
-            section.scrollIntoView({ behavior: "smooth", block: "start" });
-            found = true;
+    function matchesAllTerms(text, terms) {
+        return terms.every(term => text.includes(term));
+    }
+
+    function showMessage(message) {
+        resultsBox.replaceChildren();
+        const paragraph = document.createElement("p");
+        paragraph.className = "search-message";
+        paragraph.textContent = message;
+        resultsBox.appendChild(paragraph);
+    }
+
+    function addResult(title, description, url, score) {
+        return { title, description, url, score };
+    }
+
+    function makeHomeResult(element, title, terms) {
+        const text = normalise(
+            (element.innerText || "") + " " +
+            Array.from(element.querySelectorAll("img"))
+                .map(image => image.alt || "")
+                .join(" ")
+        );
+
+        if (!matchesAllTerms(text, terms)) return null;
+
+        if (!element.id) {
+            element.id = "site-search-match-" + Math.random().toString(36).slice(2, 9);
+        }
+
+        const heading = element.querySelector("h1, h2, h3, h4");
+        const resultTitle = heading ? heading.innerText.trim() : title;
+
+        return addResult(
+            resultTitle || title,
+            "Matching content on this page",
+            "#" + element.id,
+            element.matches("article") ? 3 : 1
+        );
+    }
+
+    async function searchWebsite() {
+        const query = normalise(searchInput.value);
+        resultsBox.replaceChildren();
+
+        if (!query) {
+            showMessage("Please enter a word, name or phrase to search.");
+            return;
+        }
+
+        const terms = query.split(" ").filter(Boolean);
+        showMessage("Searching the website...");
+
+        const results = [];
+
+        // Search individual homepage cards and other meaningful content blocks first.
+        const homeCandidates = document.querySelectorAll(
+            "main article, main .panel, main .guest-writers, main section, footer"
+        );
+
+        homeCandidates.forEach(element => {
+            const title = element.id || "Homepage content";
+            const result = makeHomeResult(element, title, terms);
+            if (result) results.push(result);
+        });
+
+        // Search every local HTML page linked from the homepage.
+        const localPageLinks = Array.from(document.querySelectorAll('a[href]'))
+            .map(link => ({
+                url: new URL(link.getAttribute("href"), window.location.href),
+                label: (link.innerText || link.getAttribute("aria-label") || "").trim()
+            }))
+            .filter(item =>
+                item.url.origin === window.location.origin &&
+                item.url.pathname.toLowerCase().endsWith(".html") &&
+                item.url.pathname !== window.location.pathname
+            );
+
+        const uniquePages = Array.from(
+            new Map(localPageLinks.map(item => [item.url.href, item])).values()
+        );
+
+        const pageResults = await Promise.all(uniquePages.map(async item => {
+            try {
+                const response = await fetch(item.url.href);
+                if (!response.ok) return null;
+
+                const source = await response.text();
+                const parsedPage = new DOMParser().parseFromString(source, "text/html");
+                const content = pageText(parsedPage);
+
+                if (!matchesAllTerms(content, terms)) return null;
+
+                const pageTitle =
+                    parsedPage.querySelector("h1")?.innerText.trim() ||
+                    parsedPage.querySelector("title")?.innerText.trim() ||
+                    item.label ||
+                    item.url.pathname.split("/").pop();
+
+                const description = item.label
+                    ? "Matching content in " + item.label
+                    : "Matching content on another page";
+
+                return addResult(pageTitle, description, item.url.href, 5);
+            } catch (error) {
+                return null;
+            }
+        }));
+
+        pageResults.filter(Boolean).forEach(result => results.push(result));
+
+        // Remove duplicate destinations and show the most specific matches first.
+        const uniqueResults = Array.from(
+            new Map(results.map(result => [result.url, result])).values()
+        ).sort((a, b) => b.score - a.score);
+
+        resultsBox.replaceChildren();
+
+        if (uniqueResults.length === 0) {
+            showMessage("Sorry, no matching content was found.");
+            return;
+        }
+
+        const heading = document.createElement("h3");
+        heading.className = "search-results-heading";
+        heading.textContent =
+            uniqueResults.length + (uniqueResults.length === 1
+                ? " search result"
+                : " search results");
+        resultsBox.appendChild(heading);
+
+        uniqueResults.forEach(result => {
+            const link = document.createElement("a");
+            link.className = "search-result-link";
+            link.href = result.url;
+
+            const title = document.createElement("strong");
+            title.textContent = result.title;
+
+            const description = document.createElement("span");
+            description.textContent = result.description;
+
+            link.append(title, description);
+            resultsBox.appendChild(link);
+        });
+
+        resultsBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    searchButton.addEventListener("click", searchWebsite);
+
+    searchInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            searchWebsite();
         }
     });
-
-    if (!found) {
-        alert("Sorry, no matching content was found.");
-    }
-}
+})();
 </script>
 
 </body>
