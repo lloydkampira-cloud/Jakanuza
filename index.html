@@ -1229,6 +1229,45 @@ footer p {
         transform: none;
     }
 }
+    /* WEBSITE SEARCH */
+.website-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: min(420px, 90%);
+    margin: 30px auto;
+    border: 1px solid var(--line);
+    background: var(--white);
+}
+
+.website-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.website-search input::placeholder {
+    color: var(--muted);
+}
+
+.website-search button {
+    width: 48px;
+    height: 46px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.website-search button:hover {
+    background: var(--accent-dark);
+}
 </style>
 </head>
 
