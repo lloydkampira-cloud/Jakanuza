@@ -1916,6 +1916,40 @@ footer p {
         © 2026 Loy Kay Arts.
     </p>
 </footer>
+    <!-- WEBSITE SEARCH -->
+<div class="website-search">
+    <input 
+        type="text" 
+        id="siteSearch" 
+        placeholder="Type here to search..."
+        aria-label="Search Loy Kay Arts"
+    >
+    <button onclick="searchWebsite()" aria-label="Search">
+        <i class="fas fa-search"></i>
+    </button>
+</div>
+
+<script>
+function searchWebsite() {
+    const query = document.getElementById("siteSearch").value.trim().toLowerCase();
+
+    if (!query) return;
+
+    const sections = document.querySelectorAll("section, footer");
+    let found = false;
+
+    sections.forEach(section => {
+        if (!found && section.innerText.toLowerCase().includes(query)) {
+            section.scrollIntoView({ behavior: "smooth", block: "start" });
+            found = true;
+        }
+    });
+
+    if (!found) {
+        alert("Sorry, no matching content was found.");
+    }
+}
+</script>
 
 </body>
 </html>
