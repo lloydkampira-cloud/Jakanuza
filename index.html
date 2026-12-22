@@ -1351,6 +1351,27 @@ footer p {
     <a href="#contact">CONTACT</a>
 </nav>
 
+
+
+<!-- WEBSITE SEARCH -->
+<div class="website-search">
+    <input
+        type="search"
+        id="siteSearch"
+        placeholder="Search words, names, stories or artwork..."
+        aria-label="Search Loy Kay Arts"
+        autocomplete="off"
+    >
+    <button type="button" id="siteSearchButton" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="10.8" cy="10.8" r="7"></circle>
+            <path d="M16 16l5 5"></path>
+        </svg>
+    </button>
+</div>
+
+<div id="searchResults" class="search-results" aria-live="polite"></div>
+
 <header class="hero" id="home">
     <img
         class="main-logo"
@@ -2020,25 +2041,6 @@ footer p {
         © 2026 Loy Kay Arts.
     </p>
 </footer>
-<!-- WEBSITE SEARCH -->
-<div class="website-search">
-    <input
-        type="search"
-        id="siteSearch"
-        placeholder="Search words, names, stories or artwork..."
-        aria-label="Search Loy Kay Arts"
-        autocomplete="off"
-    >
-    <button type="button" id="siteSearchButton" aria-label="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="10.8" cy="10.8" r="7"></circle>
-            <path d="M16 16l5 5"></path>
-        </svg>
-    </button>
-</div>
-
-<div id="searchResults" class="search-results" aria-live="polite"></div>
-
 <script>
 (function () {
     const searchInput = document.getElementById("siteSearch");
