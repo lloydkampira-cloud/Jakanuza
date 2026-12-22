@@ -1333,6 +1333,91 @@ footer p {
     background: #fffefa;
     border: 1px solid #d8d0c3;
 }
+
+
+/* FEATURED ARTWORK */
+.featured-artwork {
+    padding: 58px 20px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+}
+
+.featured-artwork-inner {
+    width: min(1050px, 100%);
+    margin: 0 auto;
+}
+
+.featured-artwork-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 34px;
+    padding: 22px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.featured-artwork-image {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    background: #e8e2d8;
+}
+
+.featured-artwork-copy {
+    padding: 12px 10px;
+}
+
+.featured-artwork-label {
+    margin: 0 0 10px;
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.featured-artwork-copy h2 {
+    margin: 0 0 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(27px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.featured-artwork-copy p {
+    color: #514d46;
+    line-height: 1.8;
+}
+
+.featured-artwork-credit {
+    color: var(--muted) !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+    .featured-artwork {
+        padding: 38px 16px;
+    }
+
+    .featured-artwork-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 14px;
+    }
+
+    .featured-artwork-image {
+        max-height: 390px;
+    }
+
+    .featured-artwork-copy {
+        padding: 8px 5px 12px;
+    }
+}
+
 </style>
 </head>
 
@@ -1350,8 +1435,6 @@ footer p {
     <a href="#creator">CREATOR</a>
     <a href="#contact">CONTACT</a>
 </nav>
-
-
 
 <!-- WEBSITE SEARCH -->
 <div class="website-search">
@@ -1371,6 +1454,7 @@ footer p {
 </div>
 
 <div id="searchResults" class="search-results" aria-live="polite"></div>
+
 
 <header class="hero" id="home">
     <img
@@ -1398,6 +1482,32 @@ footer p {
 </header>
 
 <main id="main-content">
+
+<!-- FEATURED ARTWORK -->
+
+<section class="featured-artwork" aria-labelledby="featured-artwork-title">
+    <div class="featured-artwork-inner">
+        <div class="featured-artwork-card">
+            <img
+                class="featured-artwork-image"
+                src="sale-1.jpeg"
+                alt="Cherry Temptation, an original artwork by Loy Kay Arts"
+                loading="lazy">
+
+            <div class="featured-artwork-copy">
+                <p class="featured-artwork-label">Featured Artwork</p>
+                <h2 id="featured-artwork-title">Cherry Temptation</h2>
+                <p class="featured-artwork-credit">2026 · LOY KAY ARTS</p>
+                <p>
+                    An original artwork exploring desire, choices and the things
+                    that catch our attention in life. A meeting of charcoal tones
+                    and bright red details, bringing the idea to life.
+                </p>
+                <a class="button" href="#available-art">VIEW ARTWORK</a>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- ABOUT -->
 
