@@ -1335,87 +1335,230 @@ footer p {
 }
 
 
-/* FEATURED ARTWORK */
-.featured-artwork {
-    padding: 58px 20px;
-    background: var(--cream);
+/* ABOUT PRESENTATION SLIDESHOW */
+.about-slideshow-section {
+    background: linear-gradient(135deg, #f6f3ed 0%, #ebe5d9 100%);
+    border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
 }
-
-.featured-artwork-inner {
-    width: min(1050px, 100%);
-    margin: 0 auto;
+.about-intro {
+    max-width: 790px;
+    margin: 0 auto 32px;
+    text-align: center;
 }
-
-.featured-artwork-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 34px;
-    padding: 22px;
-    background: var(--white);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
-}
-
-.featured-artwork-image {
-    display: block;
-    width: 100%;
-    max-height: 480px;
-    object-fit: contain;
-    background: #e8e2d8;
-}
-
-.featured-artwork-copy {
-    padding: 12px 10px;
-}
-
-.featured-artwork-label {
-    margin: 0 0 10px;
-    color: var(--accent-dark);
-    font-size: 11px;
+.about-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--green);
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 2.5px;
-    text-transform: uppercase;
 }
-
-.featured-artwork-copy h2 {
-    margin: 0 0 12px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(27px, 4vw, 42px);
-    line-height: 1.2;
-}
-
-.featured-artwork-copy p {
+.about-intro p {
+    max-width: 720px;
+    margin: 0 auto;
     color: #514d46;
-    line-height: 1.8;
+    line-height: 1.9;
 }
-
-.featured-artwork-credit {
-    color: var(--muted) !important;
-    font-size: 12px;
+.about-slider-shell {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 13px;
+    background: var(--ink);
+    border: 1px solid #302e29;
+    box-shadow: 0 18px 45px rgba(23,23,20,.18);
+}
+.about-slider-topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 5px 12px;
+    color: #e8e0d3;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.about-slides {
+    position: relative;
+    overflow: hidden;
+    background: #e9e4db;
+    aspect-ratio: 16 / 9;
+}
+.about-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+.about-slide.is-active {
+    display: block;
+    animation: aboutFade .45s ease;
+}
+.about-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #e9e4db;
+}
+@keyframes aboutFade {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+.about-slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 3px 2px;
+}
+.about-control,
+.about-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    min-height: 38px;
+    padding: 7px 12px;
+    border: 1px solid #777166;
+    background: transparent;
+    color: #fffefa;
+    cursor: pointer;
+}
+.about-control:hover,
+.about-play:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+.about-slider-middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.about-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+.about-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 1px solid #d8d0c3;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+.about-dot.is-active {
+    background: #d8a17d;
+    border-color: #d8a17d;
+    transform: scale(1.2);
+}
+.about-slide-counter {
+    color: #c7c2b9;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+.about-play {
+    min-width: 62px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
 }
+.about-caption {
+    margin: 17px auto 0;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: .3px;
+}
 
-@media (max-width: 700px) {
-    .featured-artwork {
-        padding: 38px 16px;
-    }
-
-    .featured-artwork-card {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 14px;
-    }
-
-    .featured-artwork-image {
-        max-height: 390px;
-    }
-
-    .featured-artwork-copy {
-        padding: 8px 5px 12px;
-    }
+/* SHORT STORY CARD SEARCH */
+.story-search-wrap {
+    max-width: 620px;
+    margin: 0 auto 28px;
+}
+.story-search-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-align: center;
+    text-transform: uppercase;
+}
+.story-search {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    background: #fffefa;
+    border: 2px solid #171714;
+    border-radius: 5px;
+}
+.story-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 0;
+    outline: 0;
+    background: #fffefa;
+    color: #171714;
+    font-size: 14px;
+}
+.story-search input::placeholder { color: #68645d; }
+.story-search button {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    min-width: 54px;
+    height: 48px;
+    border: 0;
+    background: #171714;
+    color: #fffefa;
+    cursor: pointer;
+}
+.story-search button:hover { background: #52664d; }
+.story-search button svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+.story-search input:focus-visible,
+.story-search button:focus-visible {
+    outline: 3px solid #a45f3d;
+    outline-offset: -3px;
+}
+.story-search-results {
+    display: none;
+    margin: 12px 0 0;
+    padding: 12px 15px;
+    background: #fffefa;
+    border: 1px solid #d8d0c3;
+    color: #171714;
+    font-size: 13px;
+}
+.story-search-results.is-visible { display: block; }
+.story-search-results p { margin: 0; }
+.story-search-results strong { color: var(--accent-dark); }
+.story-card.search-hidden { display: none !important; }
+@media (max-width: 600px) {
+    .about-slider-shell { padding: 8px; }
+    .about-slider-topline { font-size: 8px; letter-spacing: 1px; }
+    .about-slider-controls { gap: 6px; }
+    .about-control { min-width: 34px; min-height: 34px; padding: 5px 8px; }
+    .about-play { min-width: 52px; min-height: 34px; padding: 5px 7px; }
+    .about-dots { gap: 6px; }
+    .about-dot { width: 7px; height: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .about-slide.is-active { animation: none; }
 }
 
 </style>
@@ -1435,26 +1578,6 @@ footer p {
     <a href="#creator">CREATOR</a>
     <a href="#contact">CONTACT</a>
 </nav>
-
-<!-- WEBSITE SEARCH -->
-<div class="website-search">
-    <input
-        type="search"
-        id="siteSearch"
-        placeholder="Search words, names, stories or artwork..."
-        aria-label="Search Loy Kay Arts"
-        autocomplete="off"
-    >
-    <button type="button" id="siteSearchButton" aria-label="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="10.8" cy="10.8" r="7"></circle>
-            <path d="M16 16l5 5"></path>
-        </svg>
-    </button>
-</div>
-
-<div id="searchResults" class="search-results" aria-live="polite"></div>
-
 
 <header class="hero" id="home">
     <img
@@ -1483,128 +1606,72 @@ footer p {
 
 <main id="main-content">
 
-<!-- FEATURED ARTWORK -->
+<!-- ABOUT -->
 
-<section class="featured-artwork" aria-labelledby="featured-artwork-title">
-    <div class="featured-artwork-inner">
-        <div class="featured-artwork-card">
-            <img
-                class="featured-artwork-image"
-                src="sale-1.jpeg"
-                alt="Cherry Temptation, an original artwork by Loy Kay Arts"
-                loading="lazy">
+<section id="about" class="about-slideshow-section">
+    <div class="section-inner">
+        <div class="about-intro">
+            <span class="about-eyebrow">THE STORY BEHIND THE WORK</span>
+            <h2 class="section-heading">About Loy Kay Arts</h2>
+            <div class="section-accent"></div>
+            <p>
+                Loy Kay Arts is the creative platform of Lloyd Kampira, bringing
+                together visual art, graphic design, cartoons, short stories and
+                other forms of creative expression. It is a place where ideas
+                are developed, explored and shared with the world.
+            </p>
+        </div>
 
-            <div class="featured-artwork-copy">
-                <p class="featured-artwork-label">Featured Artwork</p>
-                <h2 id="featured-artwork-title">Cherry Temptation</h2>
-                <p class="featured-artwork-credit">2026 · LOY KAY ARTS</p>
-                <p>
-                    An original artwork exploring desire, choices and the things
-                    that catch our attention in life. A meeting of charcoal tones
-                    and bright red details, bringing the idea to life.
-                </p>
-                <a class="button" href="#available-art">VIEW ARTWORK</a>
+        <div class="about-slider-shell" id="aboutSlider" aria-label="Loy Kay Arts about presentation">
+            <div class="about-slider-topline">
+                <span>LOY KAY ARTS</span>
+                <span>WHERE IDEAS TAKE SHAPE</span>
+            </div>
+
+            <div class="about-slides" aria-live="polite">
+                <figure class="about-slide is-active">
+                    <img src="about-slide-01.jpg" alt="Loy Kay Arts introduction and creative identity" loading="eager">
+                </figure>
+                <figure class="about-slide">
+                    <img src="about-slide-02.jpg" alt="The vision of Loy Kay Arts" loading="lazy">
+                </figure>
+                <figure class="about-slide">
+                    <img src="about-slide-03.jpg" alt="The mission of Loy Kay Arts" loading="lazy">
+                </figure>
+                <figure class="about-slide">
+                    <img src="about-slide-04.jpg" alt="The objectives of Loy Kay Arts" loading="lazy">
+                </figure>
+                <figure class="about-slide">
+                    <img src="about-slide-05.jpg" alt="The core values of Loy Kay Arts" loading="lazy">
+                </figure>
+                <figure class="about-slide">
+                    <img src="about-slide-06.jpg" alt="Creative areas and artistic work at Loy Kay Arts" loading="lazy">
+                </figure>
+                <figure class="about-slide">
+                    <img src="about-slide-07.jpg" alt="The continuing journey of Loy Kay Arts" loading="lazy">
+                </figure>
+            </div>
+
+            <div class="about-slider-controls">
+                <button type="button" class="about-control" id="aboutPrev" aria-label="Previous slide">&#8592;</button>
+                <div class="about-slider-middle">
+                    <div class="about-dots" aria-label="Choose a slide">
+                        <button type="button" class="about-dot is-active" data-slide="0" aria-label="Go to slide 1"></button>
+                        <button type="button" class="about-dot" data-slide="1" aria-label="Go to slide 2"></button>
+                        <button type="button" class="about-dot" data-slide="2" aria-label="Go to slide 3"></button>
+                        <button type="button" class="about-dot" data-slide="3" aria-label="Go to slide 4"></button>
+                        <button type="button" class="about-dot" data-slide="4" aria-label="Go to slide 5"></button>
+                        <button type="button" class="about-dot" data-slide="5" aria-label="Go to slide 6"></button>
+                        <button type="button" class="about-dot" data-slide="6" aria-label="Go to slide 7"></button>
+                    </div>
+                    <span class="about-slide-counter" id="aboutSlideCounter">01 / 07</span>
+                </div>
+                <button type="button" class="about-control" id="aboutNext" aria-label="Next slide">&#8594;</button>
+                <button type="button" class="about-play" id="aboutPlay" aria-label="Pause slideshow">PAUSE</button>
             </div>
         </div>
-    </div>
-</section>
 
-
-<!-- ABOUT SECTION -->
-<section id="about" class="about-section">
-    <div class="section-heading">
-        <p class="section-kicker">GET TO KNOW US</p>
-        <h2>About Loy Kay Arts</h2>
-        <p class="section-intro">
-            Where ideas take shape through creativity, imagination
-            and meaningful storytelling.
-        </p>
-        <div class="african-rule">
-            <span></span><span></span><span></span>
-        </div>
-    </div>
-
-    <div class="about-introduction">
-        <h3>Who We Are</h3>
-        <p>
-            Loy Kay Arts is an independent creative brand founded by
-            Malawian artist Lloyd Kampira. It is a platform for bringing
-            ideas to life through visual arts, graphic design, cartoons,
-            short stories and other forms of creative expression.
-        </p>
-        <p>
-            The brand brings different creative disciplines together
-            under one identity, with a focus on originality, imagination
-            and storytelling.
-        </p>
-    </div>
-
-    <div class="about-pillars">
-        <article class="about-pillar">
-            <span class="pillar-number">01</span>
-            <h3>Our Vision</h3>
-            <p>
-                To grow into a recognised creative brand that celebrates
-                artistic expression, tells meaningful stories and
-                contributes to the creative landscape of Malawi and beyond.
-            </p>
-        </article>
-
-        <article class="about-pillar">
-            <span class="pillar-number">02</span>
-            <h3>Our Mission</h3>
-            <p>
-                To create, develop and share original artistic works
-                that inspire thought, communicate ideas and connect
-                with people through different forms of creativity.
-            </p>
-        </article>
-    </div>
-
-    <div class="about-details">
-        <article class="about-detail">
-            <h3>Our Objectives</h3>
-            <ul>
-                <li>To create and showcase original visual artworks.</li>
-                <li>To provide creative graphic design and visual
-                    communication services.</li>
-                <li>To develop Jakanuza as an original cartoon and
-                    storytelling project.</li>
-                <li>To publish short stories exploring everyday life,
-                    culture, humour and human experiences.</li>
-                <li>To encourage appreciation of local creativity
-                    and artistic expression.</li>
-                <li>To build meaningful creative collaborations
-                    and opportunities.</li>
-            </ul>
-        </article>
-
-        <article class="about-detail">
-            <h3>Our Core Values</h3>
-            <ul class="values-list">
-                <li><strong>Originality</strong> — Giving every idea
-                    its own creative identity.</li>
-                <li><strong>Creativity</strong> — Exploring ideas
-                    through different artistic approaches.</li>
-                <li><strong>Authenticity</strong> — Keeping our work
-                    honest and meaningful.</li>
-                <li><strong>Cultural Expression</strong> — Celebrating
-                    stories and experiences from our environment.</li>
-                <li><strong>Growth</strong> — Learning, improving
-                    and developing with every project.</li>
-                <li><strong>Integrity</strong> — Respecting creative
-                    work and the people behind it.</li>
-            </ul>
-        </article>
-    </div>
-
-    <div class="about-closing">
-        <p>
-            At Loy Kay Arts, every idea has the potential to become
-            something meaningful. We believe in the power of creativity
-            to tell stories, communicate ideas and bring people together.
-        </p>
-        <span>LOY KAY ARTS · WHERE IDEAS TAKE SHAPE</span>
+        <p class="about-caption">A creative journey built on imagination, learning, expression and connection.</p>
     </div>
 </section>
 
@@ -1619,6 +1686,7 @@ footer p {
 
         <p class="section-intro">
             Different forms of creativity, brought together under one roof.
+            This portfolio will grow as new work is added.
         </p>
 
         <div class="work-grid">
@@ -2022,6 +2090,20 @@ footer p {
             </p>
         </div>
 
+        <div class="story-search-wrap">
+            <label class="story-search-label" for="siteSearch">Find a story</label>
+            <div class="story-search">
+                <input type="search" id="siteSearch" placeholder="Type a story name or word here..." aria-label="Search short story cards" autocomplete="off">
+                <button type="button" id="siteSearchButton" aria-label="Search stories">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="10.8" cy="10.8" r="7"></circle>
+                        <path d="M16 16l5 5"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="searchResults" class="story-search-results" aria-live="polite"></div>
+        </div>
+
         <div class="stories-grid">
 
             <article class="story-card">
@@ -2225,182 +2307,125 @@ footer p {
     </p>
 </footer>
 <script>
+/* ABOUT SLIDESHOW */
 (function () {
-    const searchInput = document.getElementById("siteSearch");
-    const searchButton = document.getElementById("siteSearchButton");
-    const resultsBox = document.getElementById("searchResults");
+    const slider = document.getElementById("aboutSlider");
+    if (!slider) return;
+
+    const slides = Array.from(slider.querySelectorAll(".about-slide"));
+    const dots = Array.from(slider.querySelectorAll(".about-dot"));
+    const previous = document.getElementById("aboutPrev");
+    const next = document.getElementById("aboutNext");
+    const play = document.getElementById("aboutPlay");
+    const counter = document.getElementById("aboutSlideCounter");
+    let current = 0;
+    let timer = null;
+    let paused = false;
+    let touchStartX = 0;
+
+    function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("is-active", i === current);
+            slide.setAttribute("aria-hidden", i === current ? "false" : "true");
+        });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("is-active", i === current);
+            dot.setAttribute("aria-current", i === current ? "true" : "false");
+        });
+        counter.textContent = String(current + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+    }
+
+    function stopTimer() {
+        if (timer) window.clearInterval(timer);
+        timer = null;
+    }
+
+    function startTimer() {
+        stopTimer();
+        if (!paused && !document.hidden) timer = window.setInterval(() => showSlide(current + 1), 6000);
+    }
+
+    previous.addEventListener("click", () => { showSlide(current - 1); startTimer(); });
+    next.addEventListener("click", () => { showSlide(current + 1); startTimer(); });
+    dots.forEach(dot => dot.addEventListener("click", () => {
+        showSlide(Number(dot.dataset.slide));
+        startTimer();
+    }));
+    play.addEventListener("click", () => {
+        paused = !paused;
+        play.textContent = paused ? "PLAY" : "PAUSE";
+        play.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+        if (paused) stopTimer(); else startTimer();
+    });
+    slider.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") { showSlide(current - 1); startTimer(); }
+        if (event.key === "ArrowRight") { showSlide(current + 1); startTimer(); }
+    });
+    slider.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
+    slider.addEventListener("touchend", event => {
+        const delta = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(delta) > 45) {
+            showSlide(current + (delta < 0 ? 1 : -1));
+            startTimer();
+        }
+    }, { passive: true });
+    document.addEventListener("visibilitychange", startTimer);
+    showSlide(0);
+    startTimer();
+})();
+
+/* SEARCH ONLY THE SHORT-STORY CARDS ON THIS HOMEPAGE */
+(function () {
+    const input = document.getElementById("siteSearch");
+    const button = document.getElementById("siteSearchButton");
+    const results = document.getElementById("searchResults");
+    const cards = Array.from(document.querySelectorAll("#story-shelf .story-card"));
+    if (!input || !button || !results || !cards.length) return;
 
     function normalise(value) {
-        return (value || "")
-            .toLocaleLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .replace(/\s+/g, " ")
-            .trim();
+        return (value || "").toLocaleLowerCase().normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
     }
 
-    function pageText(root) {
-        const visibleText = root.body ? root.body.innerText : root.innerText;
-        const imageText = Array.from(root.querySelectorAll("img"))
-            .map(image => image.alt || "")
-            .join(" ");
-        return normalise(visibleText + " " + imageText);
-    }
-
-    function matchesAllTerms(text, terms) {
-        return terms.every(term => text.includes(term));
-    }
-
-    function showMessage(message) {
-        resultsBox.replaceChildren();
-        const paragraph = document.createElement("p");
-        paragraph.className = "search-message";
-        paragraph.textContent = message;
-        resultsBox.appendChild(paragraph);
-    }
-
-    function addResult(title, description, url, score) {
-        return { title, description, url, score };
-    }
-
-    function makeHomeResult(element, title, terms) {
-        const text = normalise(
-            (element.innerText || "") + " " +
-            Array.from(element.querySelectorAll("img"))
-                .map(image => image.alt || "")
-                .join(" ")
-        );
-
-        if (!matchesAllTerms(text, terms)) return null;
-
-        if (!element.id) {
-            element.id = "site-search-match-" + Math.random().toString(36).slice(2, 9);
-        }
-
-        const heading = element.querySelector("h1, h2, h3, h4");
-        const resultTitle = heading ? heading.innerText.trim() : title;
-
-        return addResult(
-            resultTitle || title,
-            "Matching content on this page",
-            "#" + element.id,
-            element.matches("article") ? 3 : 1
-        );
-    }
-
-    async function searchWebsite() {
-        const query = normalise(searchInput.value);
-        resultsBox.replaceChildren();
-
-        if (!query) {
-            showMessage("Please enter a word, name or phrase to search.");
-            return;
-        }
-
+    function searchStories() {
+        const query = normalise(input.value);
         const terms = query.split(" ").filter(Boolean);
-        showMessage("Searching the website...");
+        let matches = 0;
 
-        const results = [];
-
-        // Search individual homepage cards and other meaningful content blocks first.
-        const homeCandidates = document.querySelectorAll(
-            "main article, main .panel, main .guest-writers, main section, footer"
-        );
-
-        homeCandidates.forEach(element => {
-            const title = element.id || "Homepage content";
-            const result = makeHomeResult(element, title, terms);
-            if (result) results.push(result);
+        cards.forEach(card => {
+            const searchableText = normalise(card.innerText + " " +
+                Array.from(card.querySelectorAll("img")).map(img => img.alt || "").join(" "));
+            const matched = !query || terms.every(term => searchableText.includes(term));
+            card.classList.toggle("search-hidden", !matched);
+            if (query && matched) matches++;
         });
 
-        // Search every local HTML page linked from the homepage.
-        const localPageLinks = Array.from(document.querySelectorAll('a[href]'))
-            .map(link => ({
-                url: new URL(link.getAttribute("href"), window.location.href),
-                label: (link.innerText || link.getAttribute("aria-label") || "").trim()
-            }))
-            .filter(item =>
-                item.url.origin === window.location.origin &&
-                item.url.pathname.toLowerCase().endsWith(".html") &&
-                item.url.pathname !== window.location.pathname
-            );
-
-        const uniquePages = Array.from(
-            new Map(localPageLinks.map(item => [item.url.href, item])).values()
-        );
-
-        const pageResults = await Promise.all(uniquePages.map(async item => {
-            try {
-                const response = await fetch(item.url.href);
-                if (!response.ok) return null;
-
-                const source = await response.text();
-                const parsedPage = new DOMParser().parseFromString(source, "text/html");
-                const content = pageText(parsedPage);
-
-                if (!matchesAllTerms(content, terms)) return null;
-
-                const pageTitle =
-                    parsedPage.querySelector("h1")?.innerText.trim() ||
-                    parsedPage.querySelector("title")?.innerText.trim() ||
-                    item.label ||
-                    item.url.pathname.split("/").pop();
-
-                const description = item.label
-                    ? "Matching content in " + item.label
-                    : "Matching content on another page";
-
-                return addResult(pageTitle, description, item.url.href, 5);
-            } catch (error) {
-                return null;
-            }
-        }));
-
-        pageResults.filter(Boolean).forEach(result => results.push(result));
-
-        // Remove duplicate destinations and show the most specific matches first.
-        const uniqueResults = Array.from(
-            new Map(results.map(result => [result.url, result])).values()
-        ).sort((a, b) => b.score - a.score);
-
-        resultsBox.replaceChildren();
-
-        if (uniqueResults.length === 0) {
-            showMessage("Sorry, no matching content was found.");
+        results.replaceChildren();
+        if (!query) {
+            results.classList.remove("is-visible");
             return;
         }
-
-        const heading = document.createElement("h3");
-        heading.className = "search-results-heading";
-        heading.textContent =
-            uniqueResults.length + (uniqueResults.length === 1
-                ? " search result"
-                : " search results");
-        resultsBox.appendChild(heading);
-
-        uniqueResults.forEach(result => {
-            const link = document.createElement("a");
-            link.className = "search-result-link";
-            link.href = result.url;
-
-            const title = document.createElement("strong");
-            title.textContent = result.title;
-
-            const description = document.createElement("span");
-            description.textContent = result.description;
-
-            link.append(title, description);
-            resultsBox.appendChild(link);
-        });
-
-        resultsBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        results.classList.add("is-visible");
+        const message = document.createElement("p");
+        if (matches) {
+            const strong = document.createElement("strong");
+            strong.textContent = matches + (matches === 1 ? " story found" : " stories found");
+            message.appendChild(strong);
+            message.appendChild(document.createTextNode(" in the short-story cards."));
+        } else {
+            message.textContent = "No matching story card was found. Try another word or name.";
+        }
+        results.appendChild(message);
     }
 
-    searchButton.addEventListener("click", searchWebsite);
-
-    searchInput.addEventListener("keydown", event => {
-        if (event.key === "Enter") {
-            searchWebsite();
+    button.addEventListener("click", searchStories);
+    input.addEventListener("input", searchStories);
+    input.addEventListener("keydown", event => {
+        if (event.key === "Enter") searchStories();
+        if (event.key === "Escape") {
+            input.value = "";
+            searchStories();
         }
     });
 })();
