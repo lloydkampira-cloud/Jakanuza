@@ -4,13 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A story of love, family expectations and tradition in Chapananga. When a wealthy man's proposal is rejected, an old resentment threatens a young family's happiness.">
+<meta name="theme-color" content="#171714">
 <title>The Shadow of a Rejected Lover | LOY KAY ARTS</title>
 
 <style>
 :root {
     --ink: #171714;
     --paper: #f6f3ed;
-    --cream: #ebe5d9;
     --white: #fffefa;
     --muted: #68645d;
     --line: #d8d0c3;
@@ -18,148 +19,140 @@
     --green: #52664d;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    background: var(--paper);
+    padding: 0 18px 55px;
     color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+        repeating-linear-gradient(45deg, transparent 0, transparent 18px, rgba(164,95,61,.025) 18px, rgba(164,95,61,.025) 20px),
+        radial-gradient(#d5cdbf .7px, transparent .7px);
+    background-size: 42px 42px, 24px 24px;
     font-family: Calibri, Arial, sans-serif;
     font-size: 12pt;
     line-height: 1.8;
 }
 
-header {
-    background: var(--ink);
-    color: var(--white);
-    text-align: center;
-    padding: 24px 15px;
-    border-bottom: 5px solid var(--accent);
-}
-
-header a {
-    color: var(--white);
-    text-decoration: none;
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-header p {
-    margin: 4px 0 0;
-    color: #d8d0c3;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-.story-container {
-    width: min(850px, 92%);
-    margin: 45px auto;
-    padding: 45px 55px;
-    background: var(--white);
-    border: 1px solid var(--line);
-    box-shadow: 0 12px 35px rgba(23,23,20,.07);
-}
-
-.story-category {
-    text-align: center;
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-}
-
-h1 {
-    text-align: center;
-    font-size: 32px;
-    line-height: 1.2;
-    margin: 0 auto 12px;
-    max-width: 700px;
-}
-
-.story-credit {
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 35px;
-}
-
-.story-body p {
-    text-align: justify;
-    margin: 0 0 17px;
-}
-
-.story-body p.opening::first-letter {
-    float: left;
-    font-size: 58px;
-    line-height: .85;
-    padding: 7px 8px 0 0;
-    color: var(--accent);
-    font-weight: bold;
-}
-
-.story-body h2 {
-    color: var(--accent-dark, #78432e);
-    font-size: 21px;
-    margin: 38px 0 15px;
-    padding-bottom: 7px;
-    border-bottom: 1px solid var(--line);
-}
-
-.story-footer {
-    margin-top: 45px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    text-align: center;
-    color: var(--muted);
-    font-style: italic;
+.topbar {
+    max-width: 850px;
+    margin: 25px auto 20px;
 }
 
 .back-link {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 11px 22px;
-    background: var(--ink);
-    color: var(--white);
-    text-decoration: none;
+    color: var(--accent-dark, #78432e);
+    font-size: 12pt;
     font-weight: bold;
-    font-size: 13px;
-    letter-spacing: 1px;
+    text-decoration: none;
 }
 
 .back-link:hover {
-    background: var(--accent);
+    text-decoration: underline;
+}
+
+.story-page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 48px clamp(22px, 6vw, 70px) 60px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-bottom: 5px solid var(--green);
+    box-shadow: 0 12px 35px rgba(23,23,20,.08);
+}
+
+.story-category {
+    margin: 0 0 12px;
+    color: var(--accent);
+    text-align: center;
+    font-size: 10pt;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.story-title {
+    margin: 0;
+    color: var(--ink);
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+}
+
+.story-byline {
+    margin: 13px 0 24px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 11pt;
+    font-style: italic;
+}
+
+.story-intro {
+    margin: 0 0 28px;
+    padding: 0 0 24px;
+    border-bottom: 1px solid var(--line);
+    color: #514d46;
+    font-size: 12pt;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.story-body p {
+    margin: 0 0 16px;
+    color: #33312c;
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 12pt;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.story-body p:first-child::first-letter {
+    float: left;
+    padding: 2px 8px 0 0;
+    color: var(--accent-dark, #78432e);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 5.2em;
+    font-weight: bold;
+    line-height: .78;
+}
+
+.story-body h2 {
+    margin: 35px 0 17px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--line);
+    color: var(--accent-dark, #78432e);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.story-ending {
+    margin-top: 27px !important;
+    color: var(--accent-dark, #78432e) !important;
+    font-weight: bold;
 }
 
 footer {
-    background: var(--ink);
-    color: var(--white);
+    max-width: 850px;
+    margin: 20px auto 0;
+    color: var(--muted);
     text-align: center;
-    padding: 25px 15px;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-footer p {
-    margin: 4px 0;
+    font-size: 10pt;
 }
 
 @media (max-width: 600px) {
-    .story-container {
-        padding: 28px 22px;
-        margin: 22px auto;
+    body {
+        padding: 0 10px 35px;
     }
 
-    h1 {
-        font-size: 26px;
+    .story-page {
+        padding: 34px 22px 42px;
     }
 
-    .story-body h2 {
-        font-size: 19px;
+    .story-title {
+        font-size: 31px;
     }
 }
 </style>
@@ -167,22 +160,27 @@ footer p {
 
 <body>
 
-<header>
-    <a href="index.html">LOY KAY ARTS</a>
-    <p>WHERE IDEAS TAKE SHAPE</p>
-</header>
+<div class="topbar">
+    <a class="back-link" href="index.html">← Back to Loy Kay Arts</a>
+</div>
 
-<main class="story-container">
+<main class="story-page">
 
-    <div class="story-category">STORY 05 · LOVE &amp; TRADITION</div>
+    <p class="story-category">STORY 05 · LOVE &amp; TRADITION</p>
 
-    <h1>The Shadow of a Rejected Lover</h1>
+    <h1 class="story-title">The Shadow of a Rejected Lover</h1>
 
-    <div class="story-credit">A Sena Story · By Lloyd Kampira</div>
+    <p class="story-byline">A Sena Story · By Lloyd Kampira</p>
+
+    <p class="story-intro">
+        A story of love, family expectations and tradition in Chapananga.
+        But when a wealthy man's proposal is rejected, an old resentment
+        threatens to destroy a young family's happiness.
+    </p>
 
     <article class="story-body">
 
-        <p class="opening">“Mbombani, do you know that your grandfather once had to fight for the woman he wanted to marry?”</p>
+        <p>“Mbombani, do you know that your grandfather once had to fight for the woman he wanted to marry?”</p>
 
         <p>I asked as we sat outside the house one evening.</p>
 
@@ -514,21 +512,14 @@ footer p {
 
         <p>I paused.</p>
 
-        <p>“And what happened to him after all those years of fighting for my love, my child, is another day's story.”</p>
+        <p class="story-ending">“And what happened to him after all those years of fighting for my love, my child, is another day's story.”</p>
 
     </article>
-
-    <div class="story-footer">
-        <p>LOY KAY ARTS · Laugh. Think. Connect.</p>
-        <a class="back-link" href="index.html">← BACK TO STORIES</a>
-    </div>
 
 </main>
 
 <footer>
-    <p>LOY KAY ARTS</p>
-    <p>Where Ideas Take Shape</p>
-    <p>© 2026 Loy Kay Arts.</p>
+    © 2026 Loy Kay Arts · Created by Lloyd Kampira
 </footer>
 
 </body>
